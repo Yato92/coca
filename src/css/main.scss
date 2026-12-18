@@ -1,0 +1,11 @@
+%absl {
+  position: absolute;
+  inset: 0;
+}
+
+.body {
+  @extend %absl;
+  &__title {
+    @extend %absl;
+  }
+}
