@@ -176,9 +176,9 @@
 
   &__right {
     --chart-offset: 170px;
+    position: relative;
 
     @include flex-column;
-    position: relative;
     gap: 29px;
     margin-right: max(
       0px,
@@ -217,11 +217,10 @@
 
   &__customer {
     position: absolute;
-    top: -20px;
-    right: calc(-1 * var(--chart-offset));
+    top: -60px;
+    right: -150px;
     border-radius: 8px;
     padding: 16px 18px;
-    width: calc(80px + var(--chart-offset));
     box-shadow: 20px 40px 80px 0 #5960871f;
     background-color: #fff;
   }
