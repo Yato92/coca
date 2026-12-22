@@ -1,0 +1,304 @@
+.hero {
+  padding-top: 87px;
+
+  @include tablet {
+    padding-bottom: 96px;
+  }
+
+  @include small-tablet {
+    padding-block: 72px 96px;
+  }
+
+  @include small-mobile {
+    --container-padding: min(4.5vw, 15px);
+    padding-block: min(20vw, 72px) min(28vw, 96px);
+  }
+
+  &__container {
+    @include flex-all-between;
+    position: relative;
+    gap: 32px;
+
+    @include tablet {
+      justify-content: center;
+      text-align: center;
+    }
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      z-index: var(--z-index-0);
+      border-radius: 50%;
+    }
+
+    &::before {
+      top: -50px;
+      left: -80px;
+      width: 551px;
+      height: 551px;
+      background-color: #fa7515;
+      opacity: 0.2;
+      filter: blur(220px);
+
+      @include tablet {
+        left: 0;
+        width: 100%;
+        height: 75%;
+        opacity: 0.08;
+      }
+    }
+
+    &::after {
+      right: -80px;
+      bottom: 60px;
+      width: 400px;
+      height: 400px;
+      background-color: #e2f8f0;
+      filter: blur(100px);
+
+      @include tablet {
+        display: none;
+      }
+    }
+  }
+
+  &__left {
+    width: 100%;
+    max-width: 599px;
+  }
+
+  &__title {
+    --heading-h1-size: 80px;
+    margin-bottom: 114px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: var(--neutral-color-100);
+
+    @include small-desktop {
+      --heading-h1-size: 5.55vw;
+      margin-bottom: 72px;
+    }
+
+    @include tablet {
+      margin-bottom: 40px;
+      max-width: 10em;
+      margin-inline: auto;
+    }
+
+    @include mobile {
+      margin-bottom: min(8.5vw, 32px);
+    }
+
+    @include small-mobile {
+      font-size: min(11.5vw, 40px);
+    }
+  }
+
+  &__subtitle {
+    margin-bottom: 69px;
+
+    @include tablet {
+      display: block;
+      max-width: 17.6em;
+      margin-inline: auto;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    @include mobile {
+      margin-bottom: min(19vw, 69px);
+      font-size: min(5.2vw, 20px);
+    }
+  }
+
+  &__form {
+    @include flex-align-center;
+    gap: 16px;
+    max-width: 470px;
+
+    @include tablet {
+      margin-inline: auto;
+    }
+
+    @include small-mobile {
+      gap: min(4.5vw, 16px);
+    }
+  }
+
+  &__input {
+    flex: 1;
+    border-bottom: 1px solid var(--neutral-color-40);
+    padding-bottom: 23px;
+    min-width: 0;
+    font-weight: 400;
+    line-height: 150%;
+    color: var(--neutral-color-100);
+    background-color: transparent;
+
+    @include mobile {
+      padding-bottom: 12px;
+    }
+
+    @include small-mobile {
+      font-size: min(5vw, 16px);
+    }
+
+    &:focus-visible {
+      border-color: var(--neutral-color-100);
+    }
+  }
+
+  &__btn {
+    flex-shrink: 0;
+    padding: 16px 44px;
+    white-space: nowrap;
+    color: var(--neutral-color-10);
+    background-color: var(--neutral-color-100);
+
+    @include mobile {
+      padding: 12px 32px;
+      font-size: 14px;
+    }
+
+    @include small-mobile {
+      padding: min(3.75vw, 12px) min(8.5vw, 32px);
+      font-size: min(4.3vw, 14px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--neutral-color-100);
+      outline-offset: 4px;
+    }
+  }
+
+  &__right {
+    --chart-offset: 170px;
+
+    @include flex-column;
+    position: relative;
+    gap: 29px;
+    margin-right: max(
+      0px,
+      50% + var(--container-padding) + var(--chart-offset) - 50vw
+    );
+    width: 420px;
+    max-width: 100%;
+
+    @include small-desktop {
+      --chart-offset: clamp(96px, 50vw - 460px, 170px);
+    }
+
+    @include tablet {
+      display: none;
+    }
+  }
+
+  &__sales {
+    border-radius: 8px;
+    padding: 20px 27px;
+    box-shadow: 20px 40px 80px 0 #5960871f;
+    background-color: #fff;
+
+    img {
+      display: block;
+    }
+  }
+
+  &__sales-title {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 150%;
+    letter-spacing: -0.03em;
+    color: #1d1e25;
+  }
+
+  &__customer {
+    position: absolute;
+    top: -20px;
+    right: calc(-1 * var(--chart-offset));
+    border-radius: 8px;
+    padding: 16px 18px;
+    width: calc(80px + var(--chart-offset));
+    box-shadow: 20px 40px 80px 0 #5960871f;
+    background-color: #fff;
+  }
+
+  &__customer-title {
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 188%;
+    letter-spacing: -0.03em;
+    color: #1d1e25;
+  }
+
+  &__stats {
+    border-radius: 8px;
+    border-spacing: 0;
+    padding: 20px 29px;
+    width: 100%;
+    box-shadow: 20px 40px 80px 0 #2d33511f;
+    font-size: 14px;
+    line-height: 20px;
+    text-align: left;
+    color: #5c616f;
+    background-color: #000;
+
+    th,
+    td {
+      padding: 0;
+      white-space: nowrap;
+    }
+
+    td:first-child {
+      padding-right: 20px;
+    }
+
+    th {
+      padding-bottom: 4px;
+      font-weight: 600;
+
+      &:first-child {
+        width: 61%;
+      }
+    }
+
+    &-values td {
+      padding-bottom: 8px;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 26px;
+      color: #fff;
+    }
+
+    &-comparison {
+      @include flex-align-center;
+      gap: 8px;
+      letter-spacing: -0.03em;
+    }
+
+    &-change {
+      @include flex-align-center;
+      gap: 4px;
+      font-weight: 600;
+
+      svg {
+        fill: none;
+        stroke: currentcolor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2;
+      }
+
+      &--up {
+        color: #60d39d;
+      }
+
+      &--down {
+        color: #f66;
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+.button {
+  &-form {
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 150%;
+    text-align: center;
+    color: var(--neutral-color-10);
+    transition: opacity var(--transition);
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}

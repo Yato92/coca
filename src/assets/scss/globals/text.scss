@@ -1,6 +1,6 @@
 .heading {
   &-h1 {
-    font-size: 72px;
+    font-size: var(--heading-h1-size, 72px);
 
     @include tablet {
       font-size: 56px;
@@ -109,7 +109,7 @@
         width: 76px;
         height: 1px;
         background-color: var(--neutral-color-100);
-        transform: translateY(-43px);
+        transform: translateY(-20px);
 
         // @include mini-desktop {
         //   display: none;
